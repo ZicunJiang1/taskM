@@ -1,0 +1,2 @@
+# taskM
+This is the assessment work for course Internet Technology. Due to previous work was done and collaborated without GitHub, the submission record wouldn’t reflect real contribution of each team member. The detailed Contribution Composition will be declared in an individual file.
