@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Login · Task Manager{% endblock %}
+
+{% block content %}
+<div class="auth-hero">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="card shadow-lg auth-card">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="auth-logo">✓</div>
+            <div>
+              <div class="h5 mb-0">Task Manager</div>
+              <div class="text-secondary small">Sign in to your board</div>
+            </div>
+          </div>
+
+          <h1 class="h4 mb-2">Welcome back</h1>
+          <p class="text-secondary mb-4">Log in to manage courses, tasks, and notes.</p>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label class="form-label" for="id_username">Username</label>
+              <input class="form-control" type="text" name="username" id="id_username"
+                     value="{{ form.username.value|default_if_none:'' }}" required autofocus>
+              {% if form.username.errors %}<div class="invalid-feedback d-block">{{ form.username.errors }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="id_password">Password</label>
+              <input class="form-control" type="password" name="password" id="id_password" required>
+              {% if form.password.errors %}<div class="invalid-feedback d-block">{{ form.password.errors }}</div>{% endif %}
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-primary btn-anim" type="submit">Login</button>
+              <a class="btn btn-outline-secondary btn-anim" href="{% url 'register' %}">Create an account</a>
+            </div>
+          </form>
+
+          <div class="text-secondary small mt-4">
+            Tip: Use Tab to navigate. Errors appear inline.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

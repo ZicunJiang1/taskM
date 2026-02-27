@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Delete Account · Task Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm profile-card border-danger">
+      <div class="card-body p-4">
+        <h1 class="h5 text-white">Delete account</h1>
+        <p class="text-white-50">This will permanently delete your account and all data. This cannot be undone.</p>
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label text-white-50">Password</label>
+            <input class="form-control" type="password" name="password" required>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-danger btn-anim" type="submit">Delete</button>
+            <a class="btn btn-outline-light btn-anim" href="{% url 'profile' %}">Cancel</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

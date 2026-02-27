@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Task · {{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1 text-white">{{ task.title }}</h1>
+    <div class="text-white-50">
+      {% if task.course %}{{ task.course.code }} · {{ task.course.title }} · {% endif %}
+      Due: {{ task.due_date|date:"Y-m-d H:i" }}
+      {% if task.completed_at %} · Completed: {{ task.completed_at|date:"Y-m-d H:i" }}{% endif %}
+    </div>
+    <div class="mt-2 d-flex gap-1 flex-wrap">
+      {% include "components/task_badge.html" with task=task %}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-light btn-anim" type="button"
+            data-toggle-done data-url="{% url 'task_toggle_done' task.id %}">
+      ✓ Toggle done
+    </button>
+    <a class="btn btn-outline-light btn-anim" href="{% url 'task_edit' task.id %}">Edit</a>
+    <a class="btn btn-outline-danger btn-anim" href="{% url 'task_delete' task.id %}">Delete</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm profile-card">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-white-50">Description</h2>
+        {% if task.description %}
+          <div class="text-white">{{ task.description|linebreaksbr }}</div>
+        {% else %}
+          <div class="text-white-50">No description.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm profile-card mt-3">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-white-50">Add note</h2>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-2">
+            <textarea class="form-control" name="content" rows="3" required placeholder="Write a note...">{{ form.content.value|default_if_none:"" }}</textarea>
+            {% if form.content.errors %}<div class="invalid-feedback d-block">{{ form.content.errors }}</div>{% endif %}
+          </div>
+          <button class="btn btn-primary btn-anim" type="submit">Add note</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm profile-card">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-white-50">Notes</h2>
+        {% if notes %}
+          <div class="list-group list-group-flush">
+            {% for note in notes %}
+              <div class="list-group-item" style="background: transparent; border-color: rgba(255,255,255,.10);">
+                <div class="small text-white-50 mb-1">{{ note.created_at|date:"Y-m-d H:i" }}</div>
+                <div class="text-white">{{ note.content|linebreaksbr }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-white-50">No notes yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

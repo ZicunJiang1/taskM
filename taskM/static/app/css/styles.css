@@ -1,0 +1,314 @@
+:root {
+  --card-radius: 16px;
+}
+
+/* ----- Global background (Taskcafé-like) ----- */
+.app-bg {
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(98, 86, 255, .18), transparent 60%),
+              radial-gradient(900px 500px at 80% 20%, rgba(34, 211, 238, .10), transparent 55%),
+              linear-gradient(180deg, #0b1022 0%, #0a0f1f 100%);
+}
+
+/* ----- Navbar ----- */
+.app-nav {
+  background: rgba(10, 15, 31, .75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.navbar .nav-link {
+  color: rgba(255,255,255,.75);
+}
+
+.navbar .nav-link:hover {
+  color: #fff;
+}
+
+.nav-link-anim {
+  position: relative;
+}
+
+.nav-link-anim::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(99,102,241,.0), rgba(99,102,241,.85), rgba(34,211,238,.85), rgba(99,102,241,.0));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .25s ease;
+}
+
+.nav-link-anim:hover::after {
+  transform: scaleX(1);
+}
+
+/* ----- Avatar button ----- */
+.avatar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.avatar-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.28);
+}
+
+.avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-text { color: #fff; font-weight: 800; font-size: .78rem; letter-spacing: .5px; }
+
+/* ----- Buttons hover animation ----- */
+.btn-anim {
+  position: relative;
+  overflow: hidden;
+  background-size: 220% 220%;
+  transition: transform .18s ease, filter .18s ease, background-position .35s ease;
+}
+
+.btn-anim:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  background-position: 100% 0%;
+}
+
+.btn-primary.btn-anim:hover {
+  background-image: linear-gradient(120deg, rgba(255,255,255,.0), rgba(255,255,255,.18), rgba(255,255,255,.0));
+}
+
+.btn-outline-light.btn-anim:hover,
+.btn-outline-danger.btn-anim:hover {
+  background-image: linear-gradient(120deg, rgba(99,102,241,.18), rgba(34,211,238,.14), rgba(99,102,241,.10));
+}
+
+/* ----- Cards dark style for filters/profile ----- */
+.board-filter, .profile-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  color: #fff;
+}
+
+.board-filter .form-control,
+.board-filter .form-select,
+.profile-card .form-control {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #fff;
+}
+
+.board-filter .form-control::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+/* ----- Board layout ----- */
+.board-wrap { overflow-x: auto; padding-bottom: 10px; }
+.board-row { display: flex; gap: 16px; min-height: 72vh; }
+
+.board-col {
+  width: 320px;
+  flex: 0 0 320px;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 260px);
+}
+
+.board-col-dark {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.board-col-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  margin-bottom: 10px;
+}
+
+.board-col-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ----- Task cards ----- */
+.task-card-wrap { position: relative; }
+
+.task-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 14px;
+  padding: 10px 10px 38px 10px; /* bottom room for check */
+  transition: box-shadow .2s ease, border-color .2s ease, transform .18s ease;
+}
+
+.task-card-dark {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  color: #fff;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  border-color: rgba(255,255,255,.18);
+}
+
+.task-title { font-weight: 700; margin-bottom: 4px; }
+.task-meta { font-size: .85rem; color: rgba(255,255,255,.65); margin-bottom: 6px; }
+.task-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ✅ Done background */
+.task-done {
+  background: rgba(25,135,84,.22) !important;
+  border-color: rgba(25,135,84,.35) !important;
+}
+
+/* ✅ checkmark bottom-right */
+.task-check {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.task-check.is-done {
+  border-color: rgba(25,135,84,.45);
+  background: rgba(25,135,84,.22);
+}
+
+/* ----- Profile avatar block ----- */
+.profile-avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-initials {
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+
+/* ----- Center toast ----- */
+.toast-center-wrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1080;
+}
+
+.toast-center {
+  pointer-events: none;
+  min-width: 280px;
+  max-width: 560px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(20, 20, 20, .88);
+  color: #fff;
+}
+
+/* ===== Dark list pages (Tasks / Courses) ===== */
+.dark-panel {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+  color: #fff;
+}
+
+.dark-panel .text-muted,
+.dark-panel .text-secondary {
+  color: rgba(255,255,255,.55) !important;
+}
+
+.table-darkglass {
+  width: 100%;
+  color: #fff;
+  border-color: rgba(255,255,255,.10);
+  background: transparent;
+}
+
+.table-darkglass thead th {
+  color: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.table-darkglass tbody td,
+.table-darkglass tbody th {
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.table-darkglass tbody tr:hover {
+  background: rgba(255,255,255,.04);
+}
+
+.dark-form .form-control,
+.dark-form .form-select {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #fff;
+}
+
+.dark-form .form-control::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+/* Make outline buttons readable on dark */
+.dark-panel .btn-outline-primary,
+.dark-panel .btn-outline-secondary {
+  border-color: rgba(255,255,255,.28);
+  color: #fff;
+}
+
+.dark-panel .btn-outline-primary:hover,
+.dark-panel .btn-outline-secondary:hover {
+  border-color: rgba(255,255,255,.40);
+  color: #fff;
+}
+
+/* Make links readable */
+.dark-panel a {
+  color: rgba(173, 210, 255, .95);
+}
+.dark-panel a:hover {
+  color: #fff;
+}
+
+.dark-panel .table,
+.dark-panel table {
+  --bs-table-bg: transparent !important;
+  --bs-table-accent-bg: transparent !important;
+  background-color: transparent !important;
+}

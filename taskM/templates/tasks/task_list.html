@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Tasks · Task Manager{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-0 text-white">Tasks</h1>
+    <p class="text-white-50 mb-0">Filter, sort, and keep deadlines visible.</p>
+  </div>
+  <div>
+    <a class="btn btn-primary btn-anim" href="{% url 'task_create' %}">+ New task</a>
+  </div>
+</div>
+
+<form class="dark-panel p-3 dark-form mb-3" method="get">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4">
+      <label class="form-label text-white-50">Course</label>
+      <select class="form-select" name="course">
+        <option value="">All</option>
+        {% for c in courses %}
+          <option value="{{ c.id }}" {% if filters.course == c.id|stringformat:"s" %}selected{% endif %}>
+            {{ c.code }} - {{ c.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <label class="form-label text-white-50">Status</label>
+      <select class="form-select" name="status">
+        <option value="">All</option>
+        <option value="todo" {% if filters.status == "todo" %}selected{% endif %}>To-do</option>
+        <option value="doing" {% if filters.status == "doing" %}selected{% endif %}>Doing</option>
+        <option value="done" {% if filters.status == "done" %}selected{% endif %}>Done</option>
+      </select>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <label class="form-label text-white-50">Sort</label>
+      <select class="form-select" name="sort">
+        <option value="due_asc" {% if filters.sort == "due_asc" %}selected{% endif %}>Due date ↑</option>
+        <option value="due_desc" {% if filters.sort == "due_desc" %}selected{% endif %}>Due date ↓</option>
+        <option value="updated_desc" {% if filters.sort == "updated_desc" %}selected{% endif %}>Recently updated</option>
+        <option value="priority_desc" {% if filters.sort == "priority_desc" %}selected{% endif %}>Priority</option>
+      </select>
+    </div>
+
+    <div class="col-12 col-md-2 d-grid">
+      <button class="btn btn-outline-light btn-anim" type="submit">Apply</button>
+    </div>
+  </div>
+</form>
+
+<div class="dark-panel p-3">
+  <div class="table-responsive">
+    <table class="table table-darkglass align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Course</th>
+          <th>Due</th>
+          <th>Labels</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+          <tr>
+            <td>
+              <a href="{% url 'task_detail' task.id %}">{{ task.title }}</a>
+              {% if task.is_due_soon and task.status != "done" %}
+                <span class="badge text-bg-warning ms-2">Due soon</span>
+              {% endif %}
+            </td>
+            <td class="text-white-50">
+              {% if task.course %}{{ task.course.code }}{% else %}-{% endif %}
+            </td>
+            <td class="text-white-50">{{ task.due_date|date:"Y-m-d H:i" }}</td>
+            <td>{% include "components/task_badge.html" with task=task %}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-light btn-anim" href="{% url 'task_edit' task.id %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger btn-anim" href="{% url 'task_delete' task.id %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-white-50">No tasks found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

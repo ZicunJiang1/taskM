@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Task Manager{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-0">Dashboard</h1>
+    <p class="text-secondary mb-0">Prioritise work due soon and keep momentum.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'task_create' %}">+ New task</a>
+    <a class="btn btn-outline-secondary" href="{% url 'course_create' %}">+ New course</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-secondary">Overview</h2>
+        <div class="d-flex gap-2 flex-wrap">
+          <div class="stat-chip">
+            <div class="stat-num">{{ stats.todo|default:0 }}</div>
+            <div class="stat-label">To-do</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-num">{{ stats.doing|default:0 }}</div>
+            <div class="stat-label">Doing</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-num">{{ stats.done|default:0 }}</div>
+            <div class="stat-label">Done</div>
+          </div>
+        </div>
+
+        <hr>
+        <p class="mb-2"><strong>Suggested focus</strong></p>
+        <ul class="small text-secondary mb-0">
+          <li>Do “High priority + due soon” first.</li>
+          <li>Limit “Doing” to 1–2 items to reduce context switching.</li>
+          <li>Mark tasks Done to keep the board accurate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 text-uppercase text-secondary mb-0">Due soon (next 48h)</h2>
+          <a class="small" href="{% url 'task_list' %}?due=soon">View all</a>
+        </div>
+
+        {% if due_soon %}
+          <div class="list-group list-group-flush">
+            {% for task in due_soon %}
+              <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start"
+                 href="{% url 'task_edit' task.id %}">
+                <div class="me-3">
+                  <div class="fw-semibold">{{ task.title }}</div>
+                  <div class="small text-secondary">
+                    {% if task.course %}{{ task.course.code }} · {% endif %}
+                    Due: {{ task.due_date|date:"D, j M Y, H:i" }}
+                  </div>
+                </div>
+                <div class="text-end d-flex gap-1 flex-wrap justify-content-end">
+                  {% include "components/task_badge.html" with task=task %}
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-secondary">
+            No tasks due soon. Add a task or review your list.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 text-uppercase text-secondary mb-0">Recently updated</h2>
+          <a class="small" href="{% url 'task_list' %}">Open tasks</a>
+        </div>
+
+        {% if recent_tasks %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr class="text-secondary">
+                  <th>Task</th>
+                  <th>Course</th>
+                  <th>Due</th>
+                  <th>Labels</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for task in recent_tasks %}
+                  <tr>
+                    <td><a href="{% url 'task_edit' task.id %}">{{ task.title }}</a></td>
+                    <td class="text-secondary">{% if task.course %}{{ task.course.code }}{% else %}-{% endif %}</td>
+                    <td class="text-secondary">{% if task.due_date %}{{ task.due_date|date:"j M, H:i" }}{% else %}-{% endif %}</td>
+                    <td class="d-flex gap-1 flex-wrap">{% include "components/task_badge.html" with task=task %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-secondary">No tasks yet. Create your first one.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
